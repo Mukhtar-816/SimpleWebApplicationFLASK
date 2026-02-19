@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Flask RBAC{% endblock %}
+
+{% block content %}
+<div style="max-width: 450px; margin: 0 auto; padding-top: 3rem;">
+    <div class="glass-panel">
+        <h2 style="margin-top: 0; color: var(--primary-color);">Join the Platform</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">Create an account to start managing posts.</p>
+
+        <form method="POST">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" required placeholder="Choose a username">
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email" required placeholder="name@example.com">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" required placeholder="••••••••">
+            </div>
+            <div class="form-group">
+                <label>Initial Role</label>
+                <select name="role">
+                    <option value="viewer">Viewer (Read-only)</option>
+                    <option value="editor">Editor (Create/Edit)</option>
+                    <option value="admin">Admin (Full Access)</option>
+                </select>
+            </div>
+            <button type="submit" class="btn"
+                style="width: 100%; padding: 1rem; font-size: 1rem; margin-top: 1rem;">Create Account</button>
+        </form>
+
+        <div style="margin-top: 2rem; text-align: center; color: var(--text-secondary);">
+            Already have an account? <a href="/login" style="color: var(--primary-color); text-decoration: none;">Log
+                in</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
